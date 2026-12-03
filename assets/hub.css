@@ -1,15 +1,16 @@
-/* Tela inicial "Meus produtos" — On Blue Digital (fundo claro + azul da marca). Só carrega no index. */
-body[data-page="hub"]{
+/* Tela inicial "Meus produtos" e tela de login — On Blue Digital (fundo claro + azul da marca). Só carrega no index e no login. */
+body[data-page="hub"],body[data-page="login"]{
   --ob:#0001F7; --ob-d:#0A1A8F; --ob-t:#E8EDFF;
   --red:#0001F7; --red-d:#0A1A8F; --ink:#0D1330; --bg:#F4F6FF; --blush:#E8EDFF; --line:#DCE3FB; --muted:#5B6478; --night:#0D1330;
   background:radial-gradient(1200px 420px at 50% -120px,#E3E9FF,rgba(244,246,255,0) 70%),var(--bg);
 }
-body[data-page="hub"] .tb{background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px)}
+body[data-page="hub"] .tb,body[data-page="login"] .tb{background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px)}
 body[data-page="hub"] .tb-in,body[data-page="hub"] .w{max-width:1040px}
-body[data-page="hub"] .logo{color:var(--ob-d)}
-body[data-page="hub"] .logo i{background:var(--ob-t)}
-body[data-page="hub"] .tb-r button{border-color:var(--line);color:var(--ob-d);background:#fff}
-body[data-page="hub"] .tb-r button:hover{border-color:var(--ob);color:var(--ob)}
+body[data-page="login"] .tb-in{max-width:1040px}
+body[data-page="hub"] .logo,body[data-page="login"] .logo{color:var(--ob-d)}
+body[data-page="hub"] .logo i,body[data-page="login"] .logo i{background:var(--ob-t)}
+body[data-page="hub"] .tb-r button,body[data-page="login"] .tb-r button{border-color:var(--line);color:var(--ob-d);background:#fff}
+body[data-page="hub"] .tb-r button:hover,body[data-page="login"] .tb-r button:hover{border-color:var(--ob);color:var(--ob)}
 
 .hubw .hub-h{text-align:center;padding:40px 0 6px}
 .hubw .pill{background:var(--ob-t);border-color:#C9D4FF;color:var(--ob)}
@@ -44,3 +45,19 @@ body[data-page="hub"] .tb-r button:hover{border-color:var(--ob);color:var(--ob)}
 .hubw .pcard.off .pc-go:hover{background:var(--ob-t)}
 .hubw .pc-go:focus-visible,.tb-r button:focus-visible{outline:3px solid #8FA2FF;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.hubw .pcard{transition:none}.hubw .pcard.on:hover{transform:none}}
+
+/* login */
+body[data-page="login"] .lg{padding-top:44px}
+body[data-page="login"] .lg-logo{border-radius:22px;box-shadow:0 1px 2px rgba(13,19,48,.04),0 18px 36px -26px rgba(10,26,143,.45)}
+body[data-page="login"] .badge{background:var(--ob-t);border-color:#C9D4FF;color:var(--ob)}
+body[data-page="login"] .lg-t{color:var(--ink)}
+body[data-page="login"] .lg-t em{color:var(--ob);white-space:nowrap}
+body[data-page="login"] .lg-f label{color:var(--ink)}
+body[data-page="login"] .lg-f input{border:1px solid var(--line);background:#fff}
+body[data-page="login"] .lg-f input:focus{border-color:var(--ob);box-shadow:0 0 0 3px rgba(0,1,247,.14)}
+body[data-page="login"] .cta{background:var(--ob);box-shadow:0 14px 24px -14px rgba(0,1,247,.8)}
+body[data-page="login"] .cta:hover{background:#1F2BFF}
+body[data-page="login"] .cta:focus-visible,body[data-page="login"] .lg-link:focus-visible{outline:3px solid #8FA2FF;outline-offset:2px}
+body[data-page="login"] .lg-link{color:var(--ob-d)}
+body[data-page="login"] .lg-link:disabled{color:#9AA3B8}
+body[data-page="login"] .lg-help b,body[data-page="login"] .ft b{color:var(--ink)}
