@@ -26,7 +26,7 @@
     const f = document.createElement("footer");
     f.className = "f";
     const wa = C.SUPORTE_WHATSAPP ? ` · <a href="https://wa.me/${C.SUPORTE_WHATSAPP}" target="_blank" rel="noopener">Suporte no WhatsApp</a>` : "";
-    f.innerHTML = `<div class="wrap">JusPronto por onblue${wa}. Claude é marca da Anthropic e ChatGPT é marca da OpenAI; produto independente, sem vínculo com essas empresas. Material de apoio, não substitui as normas da OAB.</div>`;
+    f.innerHTML = `<div class="wrap">JusPronto por onblue${wa}. Claude é marca da Anthropic e ChatGPT é marca da OpenAI; produto independente, sem vínculo com essas empresas. Material de apoio, não substitui as normas da OAB. · <a href="/termos">Termos de Uso</a> · <a href="/privacidade">Privacidade</a></div>`;
     document.body.appendChild(f);
   }
 
