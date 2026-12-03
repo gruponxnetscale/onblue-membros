@@ -53,13 +53,13 @@
     mc.innerHTML = '<img class="mdl-img" src="' + esc(foto(d.foto)) + '" alt="' + esc(d.nome) + '">' +
       '<div class="mdl-b"><span class="pc-tag">' + esc(d.selo || "Kit") + '</span><h3 id="mdl-t">' + esc(d.nome) + '</h3><p>' + esc(d.chamada) + '</p>' +
       (itens ? '<ul class="mdl-l">' + itens + '</ul>' : "") +
-      '<div class="mdl-p">' + (d.de ? '<s>de ' + esc(d.de) + '</s>' : "") + '<b>' + esc(d.preco) + '</b><small>Pagamento único. Libera aqui assim que o pagamento for aprovado.</small></div>' +
+      '<div class="mdl-p">' + (d.de ? '<s>de ' + esc(d.de) + '</s>' : "") + '<b>' + esc(d.preco) + '</b><small>' + (d.libera === false ? 'Pagamento único. O acesso chega no seu e-mail assim que o pagamento for aprovado.' : 'Pagamento único. Libera aqui assim que o pagamento for aprovado.') + '</small></div>' +
       botao + (d.lpUrl ? '<a class="mdl-lp" href="' + esc(d.lpUrl) + '" target="_blank" rel="noopener">Ver a página completa do produto</a>' : "") + '</div>';
     mdl.hidden = false; B.classList.add("mdl-on"); mc.parentNode.scrollTop = 0;
     var b = document.getElementById("mdl-buy");
     if (d.url) b.addEventListener("click", function (e) {
       if (KN.SIMULAR_PAGAMENTO) { e.preventDefault(); KN.SIMULAR_PAGAMENTO(d.chave); }
-      aguardando(d);
+      if (d.libera !== false) aguardando(d);
     });
   }
   function aguardando(d) {
@@ -135,7 +135,7 @@
         c.classList.toggle("on", tem); c.classList.toggle("off", !tem);
         a.classList.remove("off"); a.removeAttribute("target"); a.removeAttribute("rel");
         if (tem) { a.textContent = "Abrir"; a.href = aqui ? c.getAttribute("data-url") : c.getAttribute("data-fora"); a.onclick = null; if (tag) tag.innerHTML = OK + " Liberado"; }
-        else if (lp) {
+        else if (lp && !HUB[prod]) {
           a.textContent = "Conhecer"; a.href = lp; a.target = "_blank"; a.rel = "noopener"; a.onclick = null;
           if (tag) tag.innerHTML = CADEADO + " Não incluso";
         } else {
@@ -168,7 +168,7 @@
       var c = document.querySelector('.pcard[data-prod="' + prod + '"]');
       KN.popup({ nome: d.nome, chamada: d.chamada, foto: d.foto, selo: d.selo, de: d.de, preco: d.preco, rotulo: d.rotulo, itens: d.itens,
                  url: ((KN.COMPRA_HUB || {})[prod] ? comLink(KN.COMPRA_HUB[prod]) : ""), lpUrl: (KN.LPS || {})[prod] || "",
-                 chave: prod + "-basico", destino: c ? c.getAttribute("data-url") : "/" + prod, aoLiberar: function () { pintar(prod); } });
+                 chave: d.chave || prod + "-basico", libera: d.libera, destino: c ? c.getAttribute("data-url") : "/" + prod, aoLiberar: function () { pintar(prod); } });
     }
     pintar();
     checarAgentePronto();

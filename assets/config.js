@@ -15,7 +15,8 @@ window.KN = {
   // Preenche o e-mail da conta no checkout da Cakto (a liberação é feita pelo e-mail da compra). Use false para desligar.
   PREENCHER_EMAIL: true,
   // Checkout do popup "Conhecer" (quem ainda não tem o produto): Kit Completo no valor promocional, uma oferta por produto.
-  COMPRA_HUB: { natal: "https://pay.cakto.com.br/55e6ocv", correio: "https://pay.cakto.com.br/3327ipu", caixinha: "https://pay.cakto.com.br/37yszuq" },
+  COMPRA_HUB: { natal: "https://pay.cakto.com.br/55e6ocv", correio: "https://pay.cakto.com.br/3327ipu", caixinha: "https://pay.cakto.com.br/37yszuq",
+                juspronto: "https://pay.cakto.com.br/365hibb_1407299", agentepronto: "https://pay.cakto.com.br/qqr9fqp_1392112" },
   // Links de checkout da Cakto para desbloquear o que ainda não foi comprado (ofertas de upgrade e bumps, valor promocional).
   COMPRA: {
     "natal-completo": "https://pay.cakto.com.br/un7odwg",
