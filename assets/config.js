@@ -7,7 +7,11 @@ window.KN = {
   // E-mail de suporte mostrado em "Ficou com dúvida?".
   SUPORTE: "plataforma.onblue@gmail.com",
   // Páginas de venda de cada produto (usadas em "Conhecer", nos Termos e na Privacidade).
-  LPS: { natal: "https://natal.onblue.shop", correio: "https://correio.onblue.shop", caixinha: "https://caixinha.onblue.shop" },
+  LPS: { natal: "https://natal.onblue.shop", correio: "https://correio.onblue.shop", caixinha: "https://caixinha.onblue.shop",
+         juspronto: "https://juspronto.onblue.shop", agentepronto: "https://agenteprontoia.com.br" },
+  // Agente Pronto tem área própria (outro projeto Supabase). O hub só pergunta "este e-mail comprou?" (função pública tem_compra, responde sim/não).
+  AP_URL: "https://buaxkvlsmlfdqwcpmdhi.supabase.co",
+  AP_ANON: "sb_publishable_WabEBNjHkFMNmyzv8hbA5A_hTDi7oD0",
   // Preenche o e-mail da conta no checkout da Cakto (a liberação é feita pelo e-mail da compra). Use false para desligar.
   PREENCHER_EMAIL: true,
   // Checkout do popup "Conhecer" (quem ainda não tem o produto): Kit Completo no valor promocional, uma oferta por produto.

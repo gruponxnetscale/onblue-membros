@@ -122,20 +122,43 @@
     /* tela "Meus produtos": abre o que a pessoa tem; o resto abre o popup "Conhecer" com resumo, foto e valor */
     var HUB = {}; try { HUB = JSON.parse(document.getElementById("hub-data").textContent); } catch (e) {}
     modal();
+    var gMeus = document.getElementById("g-meus"), gMais = document.getElementById("g-mais");
+    var tMeus = document.getElementById("t-meus"), tMais = document.getElementById("t-mais");
+    var ORDEM = $$(".pcard").map(function (c) { return c.getAttribute("data-prod"); });
     function pintar(novo) {
-      $$(".pcard").forEach(function (c) {
-        var tem = KN.tem(c.getAttribute("data-req")), a = c.querySelector(".pc-go"), tag = c.querySelector(".pc-tag"), prod = c.getAttribute("data-prod");
+      var cards = $$(".pcard");
+      cards.sort(function (x, y) { return ORDEM.indexOf(x.getAttribute("data-prod")) - ORDEM.indexOf(y.getAttribute("data-prod")); });
+      cards.forEach(function (c) {
+        var tem = KN.permitido(c.getAttribute("data-req")), a = c.querySelector(".pc-go"), tag = c.querySelector(".pc-tag"), prod = c.getAttribute("data-prod");
+        var lp = c.getAttribute("data-lp") || "";
         c.classList.toggle("on", tem); c.classList.toggle("off", !tem);
         a.classList.remove("off"); a.removeAttribute("target"); a.removeAttribute("rel");
         if (tem) { a.textContent = "Abrir"; a.href = c.getAttribute("data-url"); a.onclick = null; if (tag) tag.innerHTML = OK + " Liberado"; }
-        else {
+        else if (lp) {
+          a.textContent = "Conhecer"; a.href = lp; a.target = "_blank"; a.rel = "noopener"; a.onclick = null;
+          if (tag) tag.innerHTML = CADEADO + " Não incluso";
+        } else {
           a.textContent = "Conhecer"; a.href = "#"; a.onclick = function (e) { e.preventDefault(); abrir(prod); };
           if (tag) tag.innerHTML = CADEADO + " Não incluso";
         }
+        if (gMeus && gMais) (tem ? gMeus : gMais).appendChild(c);
         if (novo && novo === prod) { c.classList.remove("novo"); void c.offsetWidth; c.classList.add("novo"); }
       });
       var qtd = $$(".pcard.on").length, n = document.getElementById("hub-n");
       if (n) n.textContent = qtd === 1 ? "1 produto liberado" : qtd + " produtos liberados";
+      var temMais = !!(gMais && gMais.children.length);
+      if (gMais) gMais.hidden = !temMais; if (tMais) tMais.hidden = !temMais;
+      if (tMeus) tMeus.hidden = !qtd; if (gMeus) gMeus.hidden = !qtd;
+    }
+    /* Agente Pronto tem área própria (outro banco): só pergunta "este e-mail comprou?" (sim/não) */
+    function checarAgentePronto() {
+      if (!KN.AP_URL || !KN.AP_ANON || !KN.EMAIL || !window.fetch) return;
+      fetch(KN.AP_URL + "/rest/v1/rpc/tem_compra", {
+        method: "POST", headers: { "Content-Type": "application/json", apikey: KN.AP_ANON, Authorization: "Bearer " + KN.AP_ANON },
+        body: JSON.stringify({ p_email: KN.EMAIL })
+      }).then(function (r) { return r.ok ? r.json() : false; }).then(function (ok) {
+        if (ok === true && !KN.tem("agentepronto")) { KN.PROD.push("agentepronto"); pintar(); }
+      }).catch(function () {});
     }
     function abrir(prod) {
       var d = HUB[prod]; if (!d) return;
@@ -145,6 +168,7 @@
                  chave: prod + "-basico", destino: c ? c.getAttribute("data-url") : "/" + prod, aoLiberar: function () { pintar(prod); } });
     }
     pintar();
+    checarAgentePronto();
   } else {
     // cada bloco da página vem do banco só se a compra libera; senão aparece o cartão "Desbloquear"
     $$("[data-frag]").forEach(function (el) {
