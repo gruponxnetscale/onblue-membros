@@ -129,11 +129,12 @@
       var cards = $$(".pcard");
       cards.sort(function (x, y) { return ORDEM.indexOf(x.getAttribute("data-prod")) - ORDEM.indexOf(y.getAttribute("data-prod")); });
       cards.forEach(function (c) {
-        var tem = KN.permitido(c.getAttribute("data-req")), a = c.querySelector(".pc-go"), tag = c.querySelector(".pc-tag"), prod = c.getAttribute("data-prod");
+        var aqui = KN.permitido(c.getAttribute("data-req")), fora = !aqui && !!c.getAttribute("data-fora") && (KN.FORA || {})[c.getAttribute("data-prod")];
+        var tem = aqui || !!fora, a = c.querySelector(".pc-go"), tag = c.querySelector(".pc-tag"), prod = c.getAttribute("data-prod");
         var lp = c.getAttribute("data-lp") || "";
         c.classList.toggle("on", tem); c.classList.toggle("off", !tem);
         a.classList.remove("off"); a.removeAttribute("target"); a.removeAttribute("rel");
-        if (tem) { a.textContent = "Abrir"; a.href = c.getAttribute("data-url"); a.onclick = null; if (tag) tag.innerHTML = OK + " Liberado"; }
+        if (tem) { a.textContent = "Abrir"; a.href = aqui ? c.getAttribute("data-url") : c.getAttribute("data-fora"); a.onclick = null; if (tag) tag.innerHTML = OK + " Liberado"; }
         else if (lp) {
           a.textContent = "Conhecer"; a.href = lp; a.target = "_blank"; a.rel = "noopener"; a.onclick = null;
           if (tag) tag.innerHTML = CADEADO + " Não incluso";
@@ -150,14 +151,16 @@
       if (gMais) gMais.hidden = !temMais; if (tMais) tMais.hidden = !temMais;
       if (tMeus) tMeus.hidden = !qtd; if (gMeus) gMeus.hidden = !qtd;
     }
-    /* Agente Pronto tem área própria (outro banco): só pergunta "este e-mail comprou?" (sim/não) */
+    /* Agente Pronto: o acesso agora fica aqui (chave agentepronto-base). Quem só tem conta na área antiga
+       (outro banco) é descoberto pela pergunta "este e-mail comprou?" (sim/não) e continua indo para lá. */
     function checarAgentePronto() {
+      if (KN.permitido("agentepronto-base")) return;
       if (!KN.AP_URL || !KN.AP_ANON || !KN.EMAIL || !window.fetch) return;
       fetch(KN.AP_URL + "/rest/v1/rpc/tem_compra", {
         method: "POST", headers: { "Content-Type": "application/json", apikey: KN.AP_ANON, Authorization: "Bearer " + KN.AP_ANON },
         body: JSON.stringify({ p_email: KN.EMAIL })
       }).then(function (r) { return r.ok ? r.json() : false; }).then(function (ok) {
-        if (ok === true && !KN.tem("agentepronto")) { KN.PROD.push("agentepronto"); pintar(); }
+        if (ok === true) { KN.FORA = KN.FORA || {}; KN.FORA.agentepronto = true; pintar(); }
       }).catch(function () {});
     }
     function abrir(prod) {
