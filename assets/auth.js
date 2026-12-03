@@ -11,7 +11,7 @@
   var AUTH_SRC = (document.currentScript && document.currentScript.src) || "assets/auth.js";
 
   function mostrar() { document.documentElement.classList.remove("guard"); }
-  function irLogin() { location.replace("login.html"); }
+  function irLogin() { location.replace("/login"); }
   function aviso(msg) {
     var t = document.getElementById("toast"); if (!t) return;
     t.textContent = msg; t.classList.add("on");

@@ -20,7 +20,7 @@
     dizer("O login ainda não foi ligado. Volte em alguns minutos.", false); $("#b-login").disabled = true; return;
   }
   var sb = window.supabase.createClient(KN.SUPABASE_URL, KN.SUPABASE_ANON, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
-  sb.auth.getSession().then(function (r) { if (r.data && r.data.session && !window.__criandoSenha) location.replace("index.html"); });
+  sb.auth.getSession().then(function (r) { if (r.data && r.data.session && !window.__criandoSenha) location.replace("/"); });
 
   /* ---- entrar com e-mail e senha ---- */
   forms.login.addEventListener("submit", function (ev) {
@@ -31,7 +31,7 @@
     ocupado($("#b-login"), true, "Entrando…"); dizer("");
     sb.auth.signInWithPassword({ email: e, password: p }).then(function (r) {
       if (r.error) { ocupado($("#b-login"), false, "Entrar"); return dizer("E-mail ou senha incorretos. Se é a primeira vez, use \"Primeiro acesso\".", false); }
-      location.replace("index.html");
+      location.replace("/");
     });
   });
   function irPara(m) {
@@ -110,7 +110,7 @@
     ocupado($("#b-pass"), true, "Salvando…"); dizer("");
     sb.auth.updateUser({ password: a }).then(function (r) {
       if (r.error) { ocupado($("#b-pass"), false, "Salvar senha e entrar"); return dizer("Não foi possível salvar a senha. Use uma senha diferente e tente de novo.", false); }
-      location.replace("index.html");
+      location.replace("/");
     });
   });
 })();

@@ -142,7 +142,7 @@
       var c = document.querySelector('.pcard[data-prod="' + prod + '"]');
       KN.popup({ nome: d.nome, chamada: d.chamada, foto: d.foto, selo: d.selo, de: d.de, preco: d.preco, rotulo: d.rotulo, itens: d.itens,
                  url: ((KN.COMPRA_HUB || {})[prod] ? comLink(KN.COMPRA_HUB[prod]) : ""), lpUrl: (KN.LPS || {})[prod] || "",
-                 chave: prod + "-basico", destino: c ? c.getAttribute("data-url") : prod + ".html", aoLiberar: function () { pintar(prod); } });
+                 chave: prod + "-basico", destino: c ? c.getAttribute("data-url") : "/" + prod, aoLiberar: function () { pintar(prod); } });
     }
     pintar();
   } else {
